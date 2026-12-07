@@ -24,16 +24,21 @@ def order_data(order_id='A', *, front=None, back=None, offsets=None, width=5, he
 
 
 class LiveWorkshop:
-    def __init__(self, database, *, shift='day', before_back_write=None):
+    def __init__(self, database, *, shift='day', before_back_write=None,
+                 role='single', peer_url=None, hinge_policy='before_a'):
         self.database = database
         self.shift = shift
         self.before_back_write = before_back_write
+        self.role = role
+        self.peer_url = peer_url
+        self.hinge_policy = hinge_policy
         self.server = None
         self.thread = None
 
     def start(self):
         self.server = create_server(
-            self.database, shift=self.shift, before_back_write=self.before_back_write
+            self.database, shift=self.shift, before_back_write=self.before_back_write,
+            role=self.role, peer_url=self.peer_url, hinge_policy=self.hinge_policy,
         )
         self.thread = Thread(target=self.server.serve_forever, kwargs={'poll_interval': 0.01})
         self.thread.start()
