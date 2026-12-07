@@ -1,0 +1,12 @@
+{
+  "release": {
+    "order_id": "A",
+    "width": 5,
+    "height": 1,
+    "artwork": {"front": [[0, 0], [3, 0]], "back": [[0, 0]]},
+    "allowed_offsets": [[0, 0], [1, 0]]
+  },
+  "sheet_id": "S1",
+  "front_request": "S1-front",
+  "back_request": "S1-back"
+}
